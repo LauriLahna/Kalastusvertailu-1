@@ -1,89 +1,79 @@
-body {
-    font-family: Arial, sans-serif;
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 15px;
-    background: #f0f4f8;
-    color: #1e3b22;
-}
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalastusvälineiden vertailu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Kalastusvälineiden vertailu</h1>
+        <p>Valitse kela tai vapa vertailuun – laskuri ehdottaa sille parhaiten tasapainottuvan parin.</p>
+    </header>
 
-.suodattimet {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
+    <main>
+        <section id="vertailu-alue">
+            <div class="vertailu-ylapalkki">
+                <h2>Rinnakkaisvertailu (<span id="valitut-maara">0</span>/3)</h2>
+                <button id="tyhjenna-btn" class="tyhjenna-nappi">Tyhjennä</button>
+            </div>
+            <div id="vertailu-kortit" class="vertailu-kortit"></div>
+            
+            <div id="ehdotus-alue" style="margin-top: 20px; padding-top: 16px; border-top: 2px dashed #cbd5e1; display: none;">
+                <h3 id="ehdotus-otsikko" style="color: #0f4c81; margin-top: 0;">Suositellut parit:</h3>
+                <div id="ehdotus-kortit" class="vertailu-kortit"></div>
+            </div>
+        </section>
 
-input, select {
-    padding: 8px 12px;
-    font-size: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-}
+        <div class="suodattimet">
+            <input type="text" id="haku" placeholder="Etsi nimellä tai tiedoilla...">
+            <select id="kategoria">
+                <option value="kaikki">Kaikki tuotteet (200)</option>
+                <option value="kela">Kelat (100)</option>
+                <option value="vapa">Vavat (100)</option>
+            </select>
+            <select id="kelakoko">
+                <option value="kaikki">Kaikki kelakoot</option>
+                <option value="1000">1000 – UL</option>
+                <option value="2000">2000 – Kevyt</option>
+                <option value="2500">2500 – Perus</option>
+                <option value="3000">3000 – Yleis / Kuha</option>
+                <option value="4000">4000 – Raskas / Hauki</option>
+            </select>
+            <select id="hintaluokka">
+                <option value="kaikki">Kaikki hinnat</option>
+                <option value="alle100">Alle 100 €</option>
+                <option value="100-200">100 – 200 €</option>
+                <option value="yli200">Yli 200 €</option>
+            </select>
+            <select id="jarjestys">
+                <option value="oletus">Suosituimmat</option>
+                <option value="hinta-nouseva">Hinta: halvin ensin</option>
+                <option value="hinta-laskeva">Hinta: kallein ensin</option>
+                <option value="paino-nouseva">Paino: kevyin ensin</option>
+            </select>
+        </div>
 
-#vertailu-alue {
-    display: none;
-    background: white;
-    border: 2px solid #20810f;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 20px;
-}
+        <table>
+            <thead>
+                <tr>
+                    <th>Vertaa</th>
+                    <th>Tuote</th>
+                    <th>Kategoria</th>
+                    <th>Hinta</th>
+                    <th>Paino</th>
+                    <th>Pituus / Koko</th>
+                    <th>Tiedot</th>
+                    <th>Kauppa</th>
+                </tr>
+            </thead>
+            <tbody id="taulukon-sisalto"></tbody>
+        </table>
+    </main>
 
-.vertailu-ylapalkki {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
+    <script src="tuotteet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
 
-.tyhjenna-nappi {
-    background: #00741b;
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.vertailu-kortit {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-}
-
-.vertailu-kortti {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 12px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-}
-
-th, td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-th {
-    background: #15810f;
-    color: white;
-}
-
-.osta-nappi {
-    background: #007032;
-    color: white;
-    padding: 6px 12px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-size: 14px;
-}
