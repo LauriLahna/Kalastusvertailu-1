@@ -4,7 +4,7 @@ body {
     margin: 30px auto;
     padding: 0 15px;
     background: #f0f4f8;
-    color: #1e3b22;
+    color: #1e293b;
 }
 
 .suodattimet {
@@ -18,7 +18,7 @@ body {
 }
 
 input, select {
-    padding: 8px 12px;
+    padding: 10px 12px;
     font-size: 15px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
@@ -27,7 +27,7 @@ input, select {
 #vertailu-alue {
     display: none;
     background: white;
-    border: 2px solid #20810f;
+    border: 2px solid #0f4c81;
     border-radius: 8px;
     padding: 16px;
     margin-bottom: 20px;
@@ -41,10 +41,10 @@ input, select {
 }
 
 .tyhjenna-nappi {
-    background: #00741b;
+    background: #ef4444;
     color: white;
     border: none;
-    padding: 6px 12px;
+    padding: 8px 14px;
     border-radius: 6px;
     cursor: pointer;
 }
@@ -62,8 +62,26 @@ input, select {
     padding: 12px;
 }
 
+.mobiili-vinkki {
+    display: none;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.taulukko-kaare {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
 table {
     width: 100%;
+    min-width: 720px;
     border-collapse: collapse;
     background: white;
 }
@@ -75,15 +93,48 @@ th, td {
 }
 
 th {
-    background: #15810f;
+    background: #0f4c81;
     color: white;
 }
 
 .osta-nappi {
-    background: #007032;
+    background: #16a34a;
     color: white;
     padding: 6px 12px;
     text-decoration: none;
     border-radius: 5px;
     font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Puhelinnäkymän säännöt (alle 650 px leveät näytöt) */
+@media (max-width: 650px) {
+    body {
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .suodattimet {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .suodattimet input,
+    .suodattimet select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .mobiili-vinkki {
+        display: block;
+    }
+
+    input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
 }
